@@ -15,7 +15,7 @@ RECIPE = (
 
 
 def main() -> None:
-    if not RECIPE or RECIPE.splitlines() != [RECIPE] or len(RECIPE) > 500:
+    if not RECIPE.strip() or RECIPE.splitlines() != [RECIPE] or len(RECIPE) > 500:
         raise ValueError("Recipe must be a single nonempty line of at most 500 characters")
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     output_dir.mkdir(parents=True, exist_ok=True)
